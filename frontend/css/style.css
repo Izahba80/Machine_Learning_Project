@@ -1,0 +1,2601 @@
+
+/* =========================================================
+   SENSORIQ — INDUSTRIAL INTELLIGENCE DASHBOARD
+   Version : 1.0.0
+   Design : Responsive / Modern / Professional
+========================================================= */
+
+
+/* =========================================================
+   1. VARIABLES GLOBALES
+========================================================= */
+
+:root {
+
+    /* Couleurs principales */
+
+    --primary: #2563EB;
+    --primary-dark: #1D4ED8;
+    --primary-light: #EFF6FF;
+
+    --background: #F5F7FB;
+    --surface: #FFFFFF;
+    --surface-soft: #F8FAFC;
+
+    --sidebar-bg: #101827;
+
+    --text-primary: #172033;
+    --text-secondary: #64748B;
+    --text-muted: #94A3B8;
+
+    --border: #E5EAF1;
+
+    /* Couleurs d'état */
+
+    --success: #059669;
+    --success-light: #ECFDF5;
+
+    --danger: #DC2626;
+    --danger-light: #FEF2F2;
+
+    --warning: #D97706;
+    --warning-light: #FFFBEB;
+
+    --info: #0891B2;
+    --info-light: #ECFEFF;
+
+    /* Couleurs complémentaires */
+
+    --purple: #7C3AED;
+    --purple-light: #F5F3FF;
+
+    /* Dimensions */
+
+    --sidebar-width: 260px;
+
+    /* Arrondis */
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+
+    /* Ombres */
+
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+
+    --shadow-md:
+        0 8px 24px rgba(15, 23, 42, 0.06);
+
+    --shadow-lg:
+        0 16px 40px rgba(15, 23, 42, 0.08);
+
+    /* Transition */
+
+    --transition: all 0.25s ease;
+
+}
+
+
+/* =========================================================
+   2. RESET ET CONFIGURATION GENERALE
+========================================================= */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    background: var(--background);
+
+    color: var(--text-primary);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    min-height: 100vh;
+
+}
+
+
+button,
+input {
+
+    font: inherit;
+
+}
+
+
+button {
+
+    cursor: pointer;
+
+}
+
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+
+    outline: 3px solid rgba(37, 99, 235, 0.25);
+
+    outline-offset: 3px;
+
+}
+
+
+/* =========================================================
+   3. STRUCTURE PRINCIPALE
+========================================================= */
+
+.app-container {
+
+    min-height: 100vh;
+
+}
+
+
+.main-content {
+
+    margin-left: var(--sidebar-width);
+
+    padding: 0 36px;
+
+    min-height: 100vh;
+
+    max-width: 1800px;
+
+}
+
+
+/* =========================================================
+   4. BARRE LATERALE
+========================================================= */
+
+.sidebar {
+
+    width: var(--sidebar-width);
+
+    height: 100vh;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    background: var(--sidebar-bg);
+
+    color: #FFFFFF;
+
+    padding: 28px 18px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    z-index: 100;
+
+    overflow-y: auto;
+
+}
+
+
+/* IDENTITE VISUELLE */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 0 10px 34px;
+
+}
+
+
+.brand-icon {
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(135deg, #2563EB, #06B6D4);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    box-shadow:
+        0 5px 20px rgba(37, 99, 235, 0.35);
+
+}
+
+
+.brand-icon i {
+
+    width: 24px;
+    height: 24px;
+
+    color: white;
+
+}
+
+
+.brand-info h2 {
+
+    font-size: 21px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.7px;
+
+}
+
+
+.brand-info h2 span {
+
+    color: #38BDF8;
+
+}
+
+
+.brand-info p {
+
+    font-size: 10px;
+
+    color: #94A3B8;
+
+    letter-spacing: 0.6px;
+
+}
+
+
+/* SECTIONS DU MENU */
+
+.sidebar-section {
+
+    margin-bottom: 28px;
+
+}
+
+
+.sidebar-label {
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
+
+    color: #64748B;
+
+    padding: 0 12px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.navigation {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+
+.nav-link {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 12px 13px;
+
+    border-radius: 10px;
+
+    color: #94A3B8;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    transition: var(--transition);
+
+}
+
+
+.nav-link i {
+
+    width: 18px;
+    height: 18px;
+
+}
+
+
+.nav-link:hover {
+
+    background: rgba(255,255,255,0.07);
+
+    color: white;
+
+}
+
+
+.nav-link.active {
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(37,99,235,0.28),
+            rgba(37,99,235,0.08)
+        );
+
+    color: #60A5FA;
+
+    border-left: 3px solid #3B82F6;
+
+}
+
+
+/* BAS DE LA SIDEBAR */
+
+.sidebar-bottom {
+
+    margin-top: auto;
+
+}
+
+
+.system-card {
+
+    background: rgba(255,255,255,0.05);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    border-radius: 13px;
+
+    padding: 16px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.system-card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+.system-card p {
+
+    color: #94A3B8;
+
+    font-size: 11px;
+
+    margin-top: 10px;
+
+    line-height: 1.7;
+
+}
+
+
+.system-version {
+
+    display: inline-block;
+
+    margin-top: 12px;
+
+    padding: 4px 8px;
+
+    background: rgba(37,99,235,0.18);
+
+    color: #60A5FA;
+
+    border-radius: 5px;
+
+    font-size: 10px;
+
+}
+
+
+.sidebar-footer {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    padding: 0 5px;
+
+    color: #64748B;
+
+    font-size: 10px;
+
+}
+
+
+/* INDICATEURS D'ETAT */
+
+.status-dot {
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: var(--success);
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+}
+
+
+.status-dot.offline {
+
+    background: var(--danger);
+
+}
+
+
+.status-dot.checking {
+
+    background: var(--warning);
+
+}
+
+
+/* =========================================================
+   5. BARRE SUPERIEURE
+========================================================= */
+
+.topbar {
+
+    height: 94px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+
+.topbar-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+
+.breadcrumb {
+
+    font-size: 11px;
+
+    color: var(--text-muted);
+
+    margin-bottom: 3px;
+
+}
+
+
+.topbar h1 {
+
+    font-size: 22px;
+
+    font-weight: 750;
+
+    letter-spacing: -0.6px;
+
+}
+
+
+.topbar-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+}
+
+
+.api-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 30px;
+
+    padding: 8px 13px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    color: var(--text-secondary);
+
+}
+
+
+.user-avatar {
+
+    width: 39px;
+    height: 39px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(135deg, #1D4ED8, #06B6D4);
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+.menu-toggle {
+
+    display: none;
+
+    border: none;
+
+    background: white;
+
+    padding: 8px;
+
+    border-radius: 9px;
+
+    color: var(--text-primary);
+
+}
+
+
+/* =========================================================
+   6. SECTION D'ACCUEIL
+========================================================= */
+
+.welcome-section {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    padding: 34px 0 30px;
+
+}
+
+
+.section-eyebrow {
+
+    font-size: 10px;
+
+    font-weight: 750;
+
+    color: var(--primary);
+
+    letter-spacing: 1.2px;
+
+    margin-bottom: 9px;
+
+}
+
+
+.welcome-section h2 {
+
+    font-size: clamp(24px, 3vw, 31px);
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    line-height: 1.25;
+
+}
+
+
+.welcome-section h2 span {
+
+    color: var(--primary);
+
+}
+
+
+.welcome-description {
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    margin-top: 10px;
+
+    max-width: 570px;
+
+}
+
+
+.model-indicator {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 13px;
+
+    padding: 14px 18px;
+
+    box-shadow: var(--shadow-sm);
+
+    flex-shrink: 0;
+
+}
+
+
+.model-icon {
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 11px;
+
+    background: var(--purple-light);
+
+    color: var(--purple);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+}
+
+
+.model-indicator div:last-child {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.model-indicator span {
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+
+}
+
+
+.model-indicator strong {
+
+    font-size: 13px;
+
+    margin-top: 2px;
+
+}
+
+
+/* =========================================================
+   7. CARTES STATISTIQUES
+========================================================= */
+
+.statistics-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 17px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.stat-card {
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    padding: 19px;
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition);
+
+    min-width: 0;
+
+}
+
+
+.stat-card:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow-md);
+
+}
+
+
+.stat-card-top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+}
+
+
+.stat-card-top > span {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+.stat-icon {
+
+    width: 36px;
+    height: 36px;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+}
+
+
+.stat-icon i {
+
+    width: 18px;
+    height: 18px;
+
+}
+
+
+.stat-icon.blue {
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+}
+
+
+.stat-icon.purple {
+
+    background: var(--purple-light);
+
+    color: var(--purple);
+
+}
+
+
+.stat-icon.cyan {
+
+    background: var(--info-light);
+
+    color: var(--info);
+
+}
+
+
+.stat-icon.green {
+
+    background: var(--success-light);
+
+    color: var(--success);
+
+}
+
+
+.stat-value {
+
+    font-size: 29px;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    margin-top: 13px;
+
+    line-height: 1.2;
+
+}
+
+
+.stat-model {
+
+    font-size: 20px;
+
+}
+
+
+.stat-service {
+
+    font-size: 19px;
+
+}
+
+
+.stat-card > p {
+
+    font-size: 10px;
+
+    color: var(--text-muted);
+
+    margin-top: 7px;
+
+}
+
+
+/* =========================================================
+   8. PANNEAUX PRINCIPAUX
+========================================================= */
+
+.analysis-layout {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
+
+    gap: 19px;
+
+    align-items: stretch;
+
+    margin-bottom: 20px;
+
+}
+
+
+.panel {
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    padding: 23px;
+
+    box-shadow: var(--shadow-sm);
+
+    min-width: 0;
+
+}
+
+
+.panel-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.panel-header h3 {
+
+    font-size: 17px;
+
+    font-weight: 750;
+
+    letter-spacing: -0.4px;
+
+}
+
+
+.panel-header > div:first-child > p:last-child {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    margin-top: 5px;
+
+}
+
+
+.panel-header-icon {
+
+    width: 39px;
+    height: 39px;
+
+    border-radius: 10px;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+}
+
+
+/* =========================================================
+   9. FORMULAIRE DES CAPTEURS
+========================================================= */
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 21px 17px;
+
+}
+
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+
+.form-group label {
+
+    font-size: 12px;
+
+    font-weight: 650;
+
+    color: var(--text-primary);
+
+}
+
+
+.input-wrapper {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    height: 48px;
+
+    padding: 0 12px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    background: var(--surface-soft);
+
+    transition: var(--transition);
+
+}
+
+
+.input-wrapper:focus-within {
+
+    border-color: var(--primary);
+
+    background: white;
+
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+
+}
+
+
+.input-wrapper > i {
+
+    width: 17px;
+    height: 17px;
+
+    color: var(--text-muted);
+
+    flex-shrink: 0;
+
+}
+
+
+.input-wrapper input {
+
+    width: 100%;
+
+    min-width: 0;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: var(--text-primary);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+.input-wrapper input::placeholder {
+
+    color: #B4BFCE;
+
+    font-weight: 400;
+
+}
+
+
+.input-wrapper > span {
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    flex-shrink: 0;
+
+}
+
+
+/* NOTE DU FORMULAIRE */
+
+.form-note {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 9px;
+
+    margin-top: 22px;
+
+    padding: 11px 12px;
+
+    background: var(--info-light);
+
+    border-radius: 8px;
+
+    color: #0E7490;
+
+    font-size: 10px;
+
+}
+
+
+.form-note i {
+
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* BOUTONS */
+
+.form-actions {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 23px;
+
+}
+
+
+.btn-primary,
+.btn-secondary {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    border-radius: 9px;
+
+    padding: 12px 17px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    transition: var(--transition);
+
+    border: 1px solid transparent;
+
+}
+
+
+.btn-primary {
+
+    background: var(--primary);
+
+    color: white;
+
+    box-shadow: 0 4px 12px rgba(37,99,235,0.18);
+
+}
+
+
+.btn-primary:hover {
+
+    background: var(--primary-dark);
+
+    transform: translateY(-1px);
+
+}
+
+
+.btn-primary:disabled {
+
+    opacity: 0.65;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+
+.btn-secondary {
+
+    background: white;
+
+    color: var(--text-secondary);
+
+    border-color: var(--border);
+
+}
+
+
+.btn-secondary:hover {
+
+    background: var(--surface-soft);
+
+    color: var(--text-primary);
+
+}
+
+
+.btn-primary i,
+.btn-secondary i {
+
+    width: 15px;
+    height: 15px;
+
+}
+
+
+/* =========================================================
+   10. PANNEAU DE DIAGNOSTIC
+========================================================= */
+
+.diagnostic-content {
+
+    min-height: 280px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.empty-state {
+
+    text-align: center;
+
+    max-width: 260px;
+
+}
+
+
+.empty-icon {
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    margin: 0 auto 17px;
+
+}
+
+
+.empty-icon i {
+
+    width: 29px;
+    height: 29px;
+
+}
+
+
+.empty-state h4 {
+
+    font-size: 14px;
+
+    font-weight: 750;
+
+}
+
+
+.empty-state p {
+
+    font-size: 11px;
+
+    color: var(--text-secondary);
+
+    margin-top: 7px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================================
+   11. APERCU DES MESURES
+========================================================= */
+
+.measurements-panel {
+
+    margin-bottom: 22px;
+
+}
+
+
+.measurements-placeholder {
+
+    min-height: 170px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.chart-empty-state {
+
+    text-align: center;
+
+    color: var(--text-muted);
+
+}
+
+
+.chart-empty-state i {
+
+    width: 38px;
+    height: 38px;
+
+    margin-bottom: 9px;
+
+}
+
+
+.chart-empty-state p {
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================================
+   12. PIED DE PAGE
+========================================================= */
+
+.main-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 18px 0 25px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+
+}
+
+
+/* =========================================================
+   13. RESPONSIVE — GRANDS ECRANS
+========================================================= */
+
+@media (min-width: 1600px) {
+
+    .main-content {
+
+        padding-left: 50px;
+
+        padding-right: 50px;
+
+    }
+
+    .statistics-grid {
+
+        gap: 22px;
+
+    }
+
+}
+
+
+/* =========================================================
+   14. RESPONSIVE — TABLETTES
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .main-content {
+
+        padding: 0 24px;
+
+    }
+
+    .statistics-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .analysis-layout {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .diagnostic-content {
+
+        min-height: 230px;
+
+    }
+
+}
+
+
+/* =========================================================
+   15. RESPONSIVE — PETITES TABLETTES
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+
+        transform: translateX(-100%);
+
+        transition: transform 0.3s ease;
+
+        box-shadow: var(--shadow-lg);
+
+    }
+
+    .sidebar.open {
+
+        transform: translateX(0);
+
+    }
+
+    .main-content {
+
+        margin-left: 0;
+
+        padding: 0 20px;
+
+    }
+
+    .menu-toggle {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+    }
+
+    .topbar {
+
+        height: 82px;
+
+    }
+
+    .topbar h1 {
+
+        font-size: 19px;
+
+    }
+
+    .welcome-section {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        padding-top: 28px;
+
+    }
+
+    .model-indicator {
+
+        width: 100%;
+
+    }
+
+    .statistics-grid {
+
+        gap: 12px;
+
+    }
+
+    .stat-card {
+
+        padding: 15px;
+
+    }
+
+    .stat-value {
+
+        font-size: 25px;
+
+    }
+
+    .stat-model {
+
+        font-size: 17px;
+
+    }
+
+    .panel {
+
+        padding: 19px;
+
+    }
+
+    .main-footer {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+}
+
+
+/* =========================================================
+   16. RESPONSIVE — SMARTPHONES
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .main-content {
+
+        padding: 0 13px;
+
+    }
+
+    .topbar {
+
+        height: 74px;
+
+    }
+
+    .breadcrumb {
+
+        font-size: 9px;
+
+    }
+
+    .topbar h1 {
+
+        font-size: 17px;
+
+    }
+
+    .topbar-right {
+
+        gap: 9px;
+
+    }
+
+    .api-status {
+
+        padding: 7px 9px;
+
+        font-size: 9px;
+
+        gap: 6px;
+
+    }
+
+    .user-avatar {
+
+        width: 33px;
+
+        height: 33px;
+
+        font-size: 9px;
+
+    }
+
+    .welcome-section h2 {
+
+        font-size: 24px;
+
+    }
+
+    .welcome-description {
+
+        font-size: 11px;
+
+    }
+
+    .statistics-grid {
+
+        gap: 9px;
+
+    }
+
+    .stat-card {
+
+        padding: 12px;
+
+        border-radius: 13px;
+
+    }
+
+    .stat-card-top > span {
+
+        font-size: 9px;
+
+    }
+
+    .stat-icon {
+
+        width: 29px;
+
+        height: 29px;
+
+    }
+
+    .stat-value {
+
+        font-size: 23px;
+
+    }
+
+    .stat-model {
+
+        font-size: 14px;
+
+    }
+
+    .stat-service {
+
+        font-size: 16px;
+
+    }
+
+    .stat-card > p {
+
+        font-size: 9px;
+
+    }
+
+    .panel {
+
+        padding: 15px;
+
+        border-radius: 14px;
+
+    }
+
+    .panel-header h3 {
+
+        font-size: 15px;
+
+    }
+
+    .panel-header > div:first-child > p:last-child {
+
+        font-size: 10px;
+
+    }
+
+    .form-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+
+    }
+
+    .form-actions {
+
+        flex-direction: column-reverse;
+
+    }
+
+    .btn-primary,
+    .btn-secondary {
+
+        width: 100%;
+
+    }
+
+    .api-status {
+
+        max-width: 135px;
+
+    }
+
+    .main-footer {
+
+        font-size: 9px;
+
+    }
+
+}
+
+
+/* =========================================================
+   17. ACCESSIBILITE — REDUCTION DES ANIMATIONS
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+}
+
+
+/* =========================================================
+   18. RESULTATS DYNAMIQUES
+========================================================= */
+
+.result-container {
+
+    width: 100%;
+
+    padding: 20px;
+
+    border-radius: 14px;
+
+    text-align: center;
+
+}
+
+
+.result-container.normal {
+
+    background: #ECFDF5;
+
+    border: 1px solid #A7F3D0;
+
+}
+
+
+.result-container.anomaly {
+
+    background: #FEF2F2;
+
+    border: 1px solid #FECACA;
+
+}
+
+
+.result-status-icon {
+
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 13px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 17px;
+
+}
+
+
+.normal .result-status-icon {
+
+    background: #D1FAE5;
+
+    color: #059669;
+
+}
+
+
+.anomaly .result-status-icon {
+
+    background: #FEE2E2;
+
+    color: #DC2626;
+
+}
+
+
+.result-status-icon i {
+
+    width: 28px;
+    height: 28px;
+
+}
+
+
+.result-label {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: #64748B;
+
+}
+
+
+.result-title {
+
+    font-size: 20px;
+
+    font-weight: 800;
+
+    margin-top: 5px;
+
+}
+
+
+.normal .result-title {
+
+    color: #047857;
+
+}
+
+
+.anomaly .result-title {
+
+    color: #B91C1C;
+
+}
+
+
+.result-description {
+
+    font-size: 10px;
+
+    color: #64748B;
+
+    margin-top: 7px;
+
+    line-height: 1.6;
+
+}
+
+
+.probability-section {
+
+    text-align: left;
+
+    margin-top: 24px;
+
+}
+
+
+.probability-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    font-size: 10px;
+
+    margin-bottom: 9px;
+
+}
+
+
+.probability-header strong {
+
+    font-size: 12px;
+
+}
+
+
+.probability-track,
+.measurement-track {
+
+    width: 100%;
+
+    height: 8px;
+
+    border-radius: 20px;
+
+    background: rgba(148,163,184,0.2);
+
+    overflow: hidden;
+
+}
+
+
+.probability-fill {
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    transition: width 0.5s ease;
+
+}
+
+
+.normal .probability-fill {
+
+    background: #059669;
+
+}
+
+
+.anomaly .probability-fill {
+
+    background: #DC2626;
+
+}
+
+
+.result-details {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: 22px;
+
+}
+
+
+.result-detail-item {
+
+    background: rgba(255,255,255,0.7);
+
+    border-radius: 9px;
+
+    padding: 10px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.result-detail-item span {
+
+    color: #64748B;
+
+    font-size: 9px;
+
+}
+
+
+.result-detail-item strong {
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================================
+   19. VISUALISATION DES MESURES
+========================================================= */
+
+.measurement-list {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px 30px;
+
+}
+
+
+.measurement-item {
+
+    min-width: 0;
+
+}
+
+
+.measurement-info {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.measurement-name {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #64748B;
+
+    font-size: 11px;
+
+}
+
+
+.measurement-name i {
+
+    width: 16px;
+    height: 16px;
+
+    color: #2563EB;
+
+}
+
+
+.measurement-info strong {
+
+    font-size: 12px;
+
+    white-space: nowrap;
+
+}
+
+
+.measurement-fill {
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        #2563EB,
+        #06B6D4
+    );
+
+    transition: width 0.5s ease;
+
+}
+
+
+/* =========================================================
+   20. ETATS D'ERREUR
+========================================================= */
+
+.error-state {
+
+    text-align: center;
+
+    max-width: 300px;
+
+    padding: 20px;
+
+}
+
+
+.error-icon {
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 16px;
+
+    background: #FEF2F2;
+
+    color: #DC2626;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 15px;
+
+}
+
+
+.error-icon i {
+
+    width: 26px;
+    height: 26px;
+
+}
+
+
+.error-state h4 {
+
+    font-size: 14px;
+
+    color: #B91C1C;
+
+}
+
+
+.error-state p {
+
+    color: #64748B;
+
+    font-size: 11px;
+
+    margin-top: 8px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* RESPONSIVE DES RESULTATS */
+
+@media (max-width: 480px) {
+
+    .measurement-list {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+    }
+
+    .result-container {
+
+        padding: 15px;
+
+    }
+
+    .result-title {
+
+        font-size: 18px;
+
+    }
+
+}
+
+
+
+
+/* =========================================================
+   21. HISTORIQUE DES ANALYSES
+========================================================= */
+
+/* CONTENEUR PRINCIPAL */
+
+.history-panel {
+    margin-bottom: 24px;
+    scroll-margin-top: 20px;
+}
+
+
+/* STATISTIQUES DE L'HISTORIQUE */
+
+.history-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.history-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 17px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.history-stat-card span {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.history-stat-card strong {
+    color: var(--text-primary);
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+
+/* BARRE DE RECHERCHE ET FILTRES */
+
+.history-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.history-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1;
+    min-width: 190px;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-soft);
+    transition: var(--transition);
+}
+
+.history-search:focus-within {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.history-search i {
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.history-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 11px;
+}
+
+.history-search input::placeholder {
+    color: var(--text-muted);
+}
+
+.history-toolbar select {
+    height: 42px;
+    min-width: 175px;
+    padding: 0 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.history-toolbar select:focus {
+    outline: 3px solid rgba(37, 99, 235, 0.12);
+    border-color: var(--primary);
+}
+
+.history-toolbar .btn-secondary {
+    min-height: 42px;
+    padding: 10px 14px;
+}
+
+
+/* TABLEAU DES ANALYSES */
+
+.history-table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.history-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.history-table thead {
+    background: #F8FAFC;
+}
+
+.history-table th {
+    padding: 14px 12px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-table td {
+    padding: 13px 12px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.history-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.history-table tbody tr:hover {
+    background: #F8FAFC;
+}
+
+.history-table tbody td:first-child {
+    color: var(--text-primary);
+    font-weight: 750;
+}
+
+.history-table tbody td[colspan] {
+    padding: 30px 15px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+
+/* BADGES DE DIAGNOSTIC */
+
+.history-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.history-status.normal {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.history-status.anomaly {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+
+/* BOUTON DE CONSULTATION */
+
+.history-details-button {
+    padding: 6px 11px;
+    border: 1px solid #BFDBFE;
+    border-radius: 7px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.history-details-button:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.history-details-button:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.2);
+    outline-offset: 2px;
+}
+
+
+/* PANNEAU DE DETAILS */
+
+.history-detail-container {
+    margin-top: 24px;
+    padding: 20px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    scroll-margin-top: 20px;
+}
+
+.history-detail-container[hidden] {
+    display: none;
+}
+
+.history-detail-container .panel-header {
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.history-detail-container .panel-header h3 {
+    font-size: 15px;
+}
+
+.history-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.history-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 13px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    min-width: 0;
+}
+
+.history-detail-item span {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.history-detail-item strong {
+    color: var(--text-primary);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   22. RESPONSIVE — HISTORIQUE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .history-toolbar {
+        align-items: stretch;
+    }
+
+    .history-search {
+        flex-basis: 100%;
+    }
+
+    .history-toolbar select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .history-toolbar .btn-secondary {
+        width: auto;
+    }
+
+    .history-statistics {
+        gap: 10px;
+    }
+
+    .history-stat-card {
+        padding: 13px;
+    }
+
+    .history-stat-card strong {
+        font-size: 23px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .history-statistics {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .history-stat-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+    }
+
+    .history-stat-card span {
+        font-size: 10px;
+    }
+
+    .history-stat-card strong {
+        font-size: 21px;
+    }
+
+    .history-toolbar {
+        flex-direction: column;
+    }
+
+    .history-toolbar select,
+    .history-toolbar .btn-secondary {
+        width: 100%;
+    }
+
+    .history-detail-container {
+        padding: 13px;
+    }
+
+    .history-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

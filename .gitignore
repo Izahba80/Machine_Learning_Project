@@ -1,0 +1,67 @@
+
+# ==========================================
+# SENSORIQ — GITIGNORE
+# ==========================================
+
+# Environnements Python
+venv/
+.venv/
+env/
+
+# Fichiers Python temporaires
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Configuration locale et variables sensibles
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Bases de données locales
+*.db
+*.sqlite
+*.sqlite3
+
+# Données expérimentales
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Modèles Machine Learning générés
+models/*.pkl
+models/*.joblib
+
+# Rapports et visualisations générés
+reports/figures/*
+reports/generated/*
+
+# Tests et couverture
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE et éditeurs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Système Windows
+Thumbs.db
+Desktop.ini
+
+# Journaux
+*.log
+
+# Fichiers temporaires
+*.tmp
+*.bak
+*.old

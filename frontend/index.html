@@ -1,0 +1,781 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Plateforme intelligente de surveillance instrumentale et de détection d'anomalies par Machine Learning."
+    >
+
+    <meta name="theme-color" content="#101827">
+
+    <title>Sensor Intelligence | Détection d'anomalies</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ======================================
+             1. BARRE LATERALE
+        ======================================= -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <i data-lucide="activity"></i>
+                </div>
+
+                <div class="brand-info">
+                    <h2>Sensor<span>IQ</span></h2>
+                    <p>Intelligent Monitoring</p>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-section">
+
+                <p class="sidebar-label">MENU PRINCIPAL</p>
+
+                <nav class="navigation">
+
+                    <a href="#dashboard" class="nav-link active">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Tableau de bord</span>
+                    </a>
+
+                    <a href="#analyse" class="nav-link">
+                        <i data-lucide="scan-search"></i>
+                        <span>Analyse des capteurs</span>
+                    </a>
+
+                    <a href="#diagnostic" class="nav-link">
+                        <i data-lucide="activity"></i>
+                        <span>Diagnostic</span>
+                    </a>
+                    <a href="#historique" class="nav-link">
+                        <i data-lucide="history"></i>
+                        <span>Historique</span>
+                    </a>
+                </nav>
+
+            </div>
+
+
+            <div class="sidebar-section">
+
+                <p class="sidebar-label">RESSOURCES</p>
+
+                <nav class="navigation">
+
+                    <a href="http://127.0.0.1:8000/docs"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="nav-link">
+
+                        <i data-lucide="book-open"></i>
+                        <span>Documentation API</span>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="system-card">
+
+                    <div class="system-card-header">
+                        <span class="status-dot"></span>
+                        <span>Système d'analyse</span>
+                    </div>
+
+                    <p>Détection intelligente des anomalies instrumentales.</p>
+
+                    <span class="system-version">
+                        Version 1.0.0
+                    </span>
+
+                </div>
+
+                <div class="sidebar-footer">
+                    <span>Projet académique ING2 IMI</span>
+                    <span>2026 - 2027</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ======================================
+             2. CONTENU PRINCIPAL
+        ======================================= -->
+
+        <main class="main-content" id="dashboard">
+
+
+            <!-- EN-TETE -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        class="menu-toggle"
+                        id="menu-toggle"
+                        type="button"
+                        aria-label="Ouvrir le menu">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div>
+                        <p class="breadcrumb">
+                            Plateforme / Supervision
+                        </p>
+
+                        <h1>Tableau de bord</h1>
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <div class="api-status" id="api-status">
+
+                        <span class="status-dot" id="api-status-dot"></span>
+
+                        <span id="api-status-text">
+                            Vérification de l'API...
+                        </span>
+
+                    </div>
+
+                    <div class="user-avatar" aria-label="Utilisateur">
+                        IMI
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ======================================
+                 3. INTRODUCTION
+            ======================================= -->
+
+            <section class="welcome-section">
+
+                <div>
+
+                    <p class="section-eyebrow">
+                        INTELLIGENCE ARTIFICIELLE & INSTRUMENTATION
+                    </p>
+
+                    <h2>
+                        Surveillance intelligente
+                        <span>des capteurs</span>
+                    </h2>
+
+                    <p class="welcome-description">
+                        Analysez les mesures instrumentales,
+                        détectez les anomalies et obtenez
+                        un diagnostic grâce au Machine Learning.
+                    </p>
+
+                </div>
+
+                <div class="model-indicator">
+
+                    <div class="model-icon">
+                        <i data-lucide="brain-circuit"></i>
+                    </div>
+
+                    <div>
+                        <span>Modèle actif</span>
+                        <strong>Random Forest</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ======================================
+                 4. CARTES STATISTIQUES
+            ======================================= -->
+
+            <section class="statistics-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+                        <span>Variables analysées</span>
+
+                        <div class="stat-icon blue">
+                            <i data-lucide="gauge"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-value">04</div>
+
+                    <p>Paramètres instrumentaux</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+                        <span>Modèle de prédiction</span>
+
+                        <div class="stat-icon purple">
+                            <i data-lucide="brain-circuit"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-value stat-model">
+                        Random Forest
+                    </div>
+
+                    <p>Modèle de classification actif</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+                        <span>Analyses effectuées</span>
+
+                        <div class="stat-icon cyan">
+                            <i data-lucide="scan-line"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-value" id="analysis-count">
+                        00
+                    </div>
+
+                    <p>Depuis le démarrage de la session</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+                        <span>État du service</span>
+
+                        <div class="stat-icon green">
+                            <i data-lucide="server"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-value stat-service" id="service-state">
+                        Vérification
+                    </div>
+
+                    <p>Disponibilité de l'API</p>
+
+                </article>
+
+            </section>
+
+
+            <!-- ======================================
+                 5. ZONE D'ANALYSE
+            ======================================= -->
+
+            <section class="analysis-layout" id="analyse">
+
+
+                <!-- FORMULAIRE DES CAPTEURS -->
+
+                <article class="panel sensor-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <p class="section-eyebrow">
+                                ACQUISITION DES DONNÉES
+                            </p>
+
+                            <h3>Mesures instrumentales</h3>
+
+                            <p>
+                                Saisissez les valeurs relevées par les capteurs.
+                            </p>
+
+                        </div>
+
+                        <div class="panel-header-icon">
+                            <i data-lucide="sliders-horizontal"></i>
+                        </div>
+
+                    </div>
+
+
+                    <form id="sensor-form">
+
+                        <div class="form-grid">
+
+
+                            <!-- TEMPERATURE -->
+
+                            <div class="form-group">
+
+                                <label for="temperature">
+                                    Température
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i data-lucide="thermometer"></i>
+
+                                    <input
+                                        type="number"
+                                        id="temperature"
+                                        name="temperature"
+                                        placeholder="Ex : 32.5"
+                                        step="any"
+                                        required
+                                    >
+
+                                    <span>°C</span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PRESSION -->
+
+                            <div class="form-group">
+
+                                <label for="pression">
+                                    Pression
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i data-lucide="gauge"></i>
+
+                                    <input
+                                        type="number"
+                                        id="pression"
+                                        name="pression"
+                                        placeholder="Ex : 5.2"
+                                        step="any"
+                                        required
+                                    >
+
+                                    <span>bar</span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- VIBRATION -->
+
+                            <div class="form-group">
+
+                                <label for="vibration">
+                                    Vibration
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i data-lucide="audio-waveform"></i>
+
+                                    <input
+                                        type="number"
+                                        id="vibration"
+                                        name="vibration"
+                                        placeholder="Ex : 2.1"
+                                        step="any"
+                                        required
+                                    >
+
+                                    <span>mm/s</span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- HUMIDITE -->
+
+                            <div class="form-group">
+
+                                <label for="humidite">
+                                    Humidité
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i data-lucide="droplets"></i>
+
+                                    <input
+                                        type="number"
+                                        id="humidite"
+                                        name="humidite"
+                                        placeholder="Ex : 48"
+                                        step="any"
+                                        required
+                                    >
+
+                                    <span>%</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-note">
+
+                            <i data-lucide="info"></i>
+
+                            <span>
+                                Toutes les mesures sont obligatoires.
+                                Les valeurs doivent être numériques.
+                            </span>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                type="reset"
+                                class="btn-secondary"
+                                id="reset-button">
+
+                                <i data-lucide="rotate-ccw"></i>
+                                Réinitialiser
+
+                            </button>
+
+
+                            <button
+                                type="submit"
+                                class="btn-primary"
+                                id="analyze-button">
+
+                                <i data-lucide="scan-search"></i>
+                                Analyser les mesures
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </article>
+
+
+                <!-- PANNEAU DE DIAGNOSTIC -->
+
+                <article class="panel diagnostic-panel" id="diagnostic">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <p class="section-eyebrow">
+                                INTELLIGENCE ARTIFICIELLE
+                            </p>
+
+                            <h3>Résultat du diagnostic</h3>
+
+                            <p>
+                                Résultat de la dernière analyse.
+                            </p>
+
+                        </div>
+
+                        <div class="panel-header-icon">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+
+                    </div>
+
+
+                    <div class="diagnostic-content" id="diagnostic-content">
+
+                        <div class="empty-state">
+
+                            <div class="empty-icon">
+                                <i data-lucide="scan-search"></i>
+                            </div>
+
+                            <h4>En attente d'analyse</h4>
+
+                            <p>
+                                Saisissez les mesures des capteurs
+                                pour lancer une détection.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- ======================================
+                 6. APERCU DES MESURES
+            ======================================= -->
+
+            <section class="panel measurements-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <p class="section-eyebrow">
+                            VISUALISATION
+                        </p>
+
+                        <h3>Aperçu des mesures analysées</h3>
+
+                        <p>
+                            Représentation des quatre variables
+                            de la dernière analyse.
+                        </p>
+
+                    </div>
+
+                    <div class="panel-header-icon">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="measurements-placeholder" id="measurements-display">
+
+                    <div class="chart-empty-state">
+
+                        <i data-lucide="chart-column"></i>
+
+                        <p>
+                            Les visualisations apparaîtront
+                            après la première analyse.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+<!-- ======================================
+     7. HISTORIQUE DES ANALYSES
+======================================= -->
+
+<section class="panel history-panel" id="historique">
+
+    <div class="panel-header">
+
+        <div>
+            <p class="section-eyebrow">TRAÇABILITÉ DES ANALYSES</p>
+
+            <h3>Historique des analyses</h3>
+
+            <p>
+                Consultez les analyses enregistrées dans la base de données.
+            </p>
+        </div>
+
+        <div class="panel-header-icon">
+            <i data-lucide="history"></i>
+        </div>
+
+    </div>
+
+    <!-- STATISTIQUES -->
+
+    <div class="history-statistics">
+
+        <article class="history-stat-card">
+            <span>Total des analyses</span>
+            <strong id="history-total">0</strong>
+        </article>
+
+        <article class="history-stat-card">
+            <span>Fonctionnements normaux</span>
+            <strong id="history-normal">0</strong>
+        </article>
+
+        <article class="history-stat-card">
+            <span>Anomalies détectées</span>
+            <strong id="history-anomalies">0</strong>
+        </article>
+
+    </div>
+
+    <!-- RECHERCHE ET FILTRAGE -->
+
+    <div class="history-toolbar">
+
+        <div class="history-search">
+
+            <i data-lucide="search"></i>
+
+            <input
+                type="search"
+                id="history-search"
+                placeholder="Rechercher par identifiant..."
+                aria-label="Rechercher une analyse"
+            >
+
+        </div>
+
+        <select id="history-filter" aria-label="Filtrer les analyses">
+
+            <option value="all">Tous les résultats</option>
+            <option value="normal">Fonctionnement normal</option>
+            <option value="anomaly">Anomalies uniquement</option>
+
+        </select>
+
+        <button
+            type="button"
+            class="btn-secondary"
+            id="history-refresh">
+
+            <i data-lucide="refresh-cw"></i>
+            Actualiser
+
+        </button>
+
+    </div>
+
+    <!-- TABLEAU -->
+
+    <div class="history-table-container">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Température</th>
+                    <th>Pression</th>
+                    <th>Vibration</th>
+                    <th>Humidité</th>
+                    <th>Diagnostic</th>
+                    <th>Probabilité</th>
+                    <th>Détails</th>
+                </tr>
+            </thead>
+
+            <tbody id="history-table-body">
+
+                <tr>
+                    <td colspan="9">
+                        Chargement de l'historique...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- DETAILS D'UNE ANALYSE -->
+
+    <div
+        class="history-detail-container"
+        id="history-detail"
+        hidden
+    >
+
+        <div class="panel-header">
+            <div>
+                <p class="section-eyebrow">CONSULTATION INDIVIDUELLE</p>
+                <h3>Détails de l'analyse</h3>
+            </div>
+
+            <button
+                type="button"
+                class="btn-secondary"
+                id="history-detail-close">
+
+                Fermer
+
+            </button>
+        </div>
+
+        <div id="history-detail-content"></div>
+
+    </div>
+
+</section>
+
+
+            <!-- ======================================
+                8. PIED DE PAGE
+            ======================================= -->
+
+
+            <footer class="main-footer">
+
+                <p>
+                    SensorIQ — Plateforme de détection
+                    intelligente des anomalies instrumentales.
+                </p>
+
+                <p>
+                    ING2 IMI · 2026-2027
+                </p>
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- BIBLIOTHEQUE D'ICONES -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- JAVASCRIPT DE L'APPLICATION -->
+
+    <script src="js/app.js"></script>
+
+    <script>
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    </script>
+
+</body>
+
+</html>
