@@ -35,6 +35,9 @@ data/processed/*
 # Modèles Machine Learning générés
 models/*.pkl
 models/*.joblib
+models/versions/
+models/registre_*.json
+models/exports/
 
 # Rapports et visualisations générés
 reports/figures/*

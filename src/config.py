@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 
 # Chemin racine du projet
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -27,3 +28,16 @@ SENSOR_RANGES = {
 
 # Nom du fichier de données
 DATASET_PATH = DATA_RAW_DIR / "dataset_capteurs.csv"
+
+
+def _entier_env(nom: str, defaut: int, minimum: int = 1) -> int:
+    try:
+        valeur = int(os.getenv(nom, str(defaut)))
+        return max(minimum, valeur)
+    except (TypeError, ValueError):
+        return defaut
+
+
+TAILLE_MAX_FICHIER_MO = _entier_env("SENSORIQ_MAX_UPLOAD_MB", 1024)
+TAILLE_BLOC_CSV = _entier_env("SENSORIQ_CSV_CHUNK_SIZE", 50_000)
+TAILLE_ECHANTILLON_ANALYSE = _entier_env("SENSORIQ_TRAIN_SAMPLE_SIZE", 100_000)

@@ -15,13 +15,68 @@
 
     <title>Sensor Intelligence | Détection d'anomalies</title>
 
-    <link rel="stylesheet" href="css/style.css">
-
+    <link rel="stylesheet" href="css/style.css?v=20261208-1915">
 </head>
 
 <body>
 
-    <div class="app-container">
+    <!-- ECRAN DE CONNEXION -->
+    <section id="login-screen" class="login-screen">
+        <div class="login-card">
+
+            <div class="login-brand">
+                <div class="login-brand-icon">
+                    <i data-lucide="activity"></i>
+                </div>
+                <h1>Sensor<span>IQ</span></h1>
+                <p>Intelligent Monitoring</p>
+            </div>
+
+            <div class="login-heading">
+                <h2>Bienvenue</h2>
+                <p>Connectez-vous pour accéder à votre espace.</p>
+            </div>
+
+            <form id="login-form">
+                <div class="login-field">
+                    <label for="login-identifier">Identifiant</label>
+                    <input
+                        type="text"
+                        id="login-identifier"
+                        name="identifiant"
+                        placeholder="Votre identifiant"
+                        autocomplete="username"
+                        minlength="3"
+                        maxlength="50"
+                        required
+                    >
+                </div>
+
+                <div class="login-field">
+                    <label for="login-password">Mot de passe</label>
+                    <input
+                        type="password"
+                        id="login-password"
+                        name="mot_de_passe"
+                        placeholder="Votre mot de passe"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <p id="login-error" class="login-error" role="alert" hidden></p>
+
+                <button type="submit" id="login-button" class="login-button">
+                    Se connecter
+                </button>
+            </form>
+
+            <p class="login-footer">SensorIQ · Plateforme de surveillance instrumentale</p>
+
+        </div>
+    </section>
+
+    <div class="app-container" id="app-container" hidden>
 
         <!-- ======================================
              1. BARRE LATERALE
@@ -30,7 +85,6 @@
         <aside class="sidebar" id="sidebar">
 
             <div class="brand">
-
                 <div class="brand-icon">
                     <i data-lucide="activity"></i>
                 </div>
@@ -39,9 +93,7 @@
                     <h2>Sensor<span>IQ</span></h2>
                     <p>Intelligent Monitoring</p>
                 </div>
-
             </div>
-
 
             <div class="sidebar-section">
 
@@ -59,18 +111,64 @@
                         <span>Analyse des capteurs</span>
                     </a>
 
+                    <a href="#preparation" class="nav-link">
+                        <i data-lucide="sliders-horizontal"></i>
+                        <span>Préparation des données</span>
+                    </a>
+
+                    <a href="#exploration" class="nav-link">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                        <span>Analyse exploratoire</span>
+                    </a>
+
+                    <a href="#modeles" class="nav-link">
+                        <i data-lucide="brain-circuit"></i>
+                        <span>Entraînement des modèles</span>
+                    </a>
+
+                    <a href="#non-supervise" class="nav-link">
+                        <i data-lucide="scan-search"></i>
+                        <span>Détection non supervisée</span>
+                    </a>
+
+                    <a href="#analyse-lots" class="nav-link">
+                        <i data-lucide="files"></i>
+                        <span>Analyse par lots</span>
+                    </a>
+
                     <a href="#diagnostic" class="nav-link">
                         <i data-lucide="activity"></i>
                         <span>Diagnostic</span>
                     </a>
+
                     <a href="#historique" class="nav-link">
                         <i data-lucide="history"></i>
-                        <span>Historique</span>
+                        <span>Historique individuel</span>
                     </a>
+
+                    <a href="#historique-lots" class="nav-link">
+                        <i data-lucide="folder-clock"></i>
+                        <span>Historique des lots</span>
+                    </a>
+
+                    <a href="#historique-executions" class="nav-link">
+                        <i data-lucide="database"></i>
+                        <span>Historique des exécutions</span>
+                    </a>
+
+                    <a
+                        href="#gestion-utilisateurs"
+                        class="nav-link"
+                        id="nav-gestion-utilisateurs"
+                        hidden
+                    >
+                        <i data-lucide="users"></i>
+                        <span>Gestion des utilisateurs</span>
+                    </a>
+
                 </nav>
 
             </div>
-
 
             <div class="sidebar-section">
 
@@ -78,20 +176,19 @@
 
                 <nav class="navigation">
 
-                    <a href="http://127.0.0.1:8000/docs"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="nav-link">
-
+                    <a
+                        href="http://127.0.0.1:8000/docs"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="nav-link"
+                    >
                         <i data-lucide="book-open"></i>
                         <span>Documentation API</span>
-
                     </a>
 
                 </nav>
 
             </div>
-
 
             <div class="sidebar-bottom">
 
@@ -102,12 +199,35 @@
                         <span>Système d'analyse</span>
                     </div>
 
-                    <p>Détection intelligente des anomalies instrumentales.</p>
+                    <p>
+                        Détection intelligente des anomalies instrumentales.
+                    </p>
 
                     <span class="system-version">
                         Version 1.0.0
                     </span>
 
+                </div>
+
+                <div class="sidebar-user" id="sidebar-user">
+                    <div class="sidebar-user-avatar">
+                        <i data-lucide="user-round"></i>
+                    </div>
+
+                    <div class="sidebar-user-info">
+                        <strong id="sidebar-username">Utilisateur</strong>
+                        <span id="sidebar-user-role">Session active</span>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="logout-button"
+                        class="logout-button"
+                        title="Se déconnecter"
+                        aria-label="Se déconnecter"
+                    >
+                        <i data-lucide="log-out"></i>
+                    </button>
                 </div>
 
                 <div class="sidebar-footer">
@@ -126,7 +246,6 @@
 
         <main class="main-content" id="dashboard">
 
-
             <!-- EN-TETE -->
 
             <header class="topbar">
@@ -137,10 +256,9 @@
                         class="menu-toggle"
                         id="menu-toggle"
                         type="button"
-                        aria-label="Ouvrir le menu">
-
+                        aria-label="Ouvrir le menu"
+                    >
                         <i data-lucide="menu"></i>
-
                     </button>
 
                     <div>
@@ -153,12 +271,14 @@
 
                 </div>
 
-
                 <div class="topbar-right">
 
                     <div class="api-status" id="api-status">
 
-                        <span class="status-dot" id="api-status-dot"></span>
+                        <span
+                            class="status-dot"
+                            id="api-status-dot"
+                        ></span>
 
                         <span id="api-status-text">
                             Vérification de l'API...
@@ -174,12 +294,36 @@
 
             </header>
 
+            <nav class="workspace-tabs" aria-label="Navigation principale">
+                <button type="button" class="workspace-tab active"
+                        data-workspace="overview" aria-current="page">
+                    Vue d’ensemble
+                </button>
+                <button type="button" class="workspace-tab"
+                        data-workspace="data">
+                    Données et analyses
+                </button>
+                <button type="button" class="workspace-tab"
+                        data-workspace="models">
+                    Modèles et prédictions
+                </button>
+                <button type="button" class="workspace-tab"
+                        data-workspace="history">
+                    Historique et rapports
+                </button>
+                <button type="button" class="workspace-tab"
+                        data-workspace="admin"
+                        id="workspace-tab-admin" hidden>
+                    Administration
+                </button>
+            </nav>
+
 
             <!-- ======================================
                  3. INTRODUCTION
             ======================================= -->
 
-            <section class="welcome-section">
+            <section class="welcome-section" data-workspace="overview">
 
                 <div>
 
@@ -220,7 +364,7 @@
                  4. CARTES STATISTIQUES
             ======================================= -->
 
-            <section class="statistics-grid">
+            <section class="statistics-grid" data-workspace="overview">
 
                 <article class="stat-card">
 
@@ -237,7 +381,6 @@
                     <p>Paramètres instrumentaux</p>
 
                 </article>
-
 
                 <article class="stat-card">
 
@@ -257,7 +400,6 @@
 
                 </article>
 
-
                 <article class="stat-card">
 
                     <div class="stat-card-top">
@@ -275,7 +417,6 @@
                     <p>Depuis le démarrage de la session</p>
 
                 </article>
-
 
                 <article class="stat-card">
 
@@ -299,11 +440,10 @@
 
 
             <!-- ======================================
-                 5. ZONE D'ANALYSE
+                 5. ZONE D'ANALYSE INDIVIDUELLE
             ======================================= -->
 
-            <section class="analysis-layout" id="analyse">
-
+            <section class="analysis-layout" id="analyse" data-workspace="models">
 
                 <!-- FORMULAIRE DES CAPTEURS -->
 
@@ -331,13 +471,9 @@
 
                     </div>
 
-
                     <form id="sensor-form">
 
                         <div class="form-grid">
-
-
-                            <!-- TEMPERATURE -->
 
                             <div class="form-group">
 
@@ -364,9 +500,6 @@
 
                             </div>
 
-
-                            <!-- PRESSION -->
-
                             <div class="form-group">
 
                                 <label for="pression">
@@ -391,9 +524,6 @@
                                 </div>
 
                             </div>
-
-
-                            <!-- VIBRATION -->
 
                             <div class="form-group">
 
@@ -420,9 +550,6 @@
 
                             </div>
 
-
-                            <!-- HUMIDITE -->
-
                             <div class="form-group">
 
                                 <label for="humidite">
@@ -448,8 +575,7 @@
 
                             </div>
 
-                        </div>
-
+                            </div>
 
                         <div class="form-note">
 
@@ -462,28 +588,24 @@
 
                         </div>
 
-
                         <div class="form-actions">
 
                             <button
                                 type="reset"
                                 class="btn-secondary"
-                                id="reset-button">
-
+                                id="reset-button"
+                            >
                                 <i data-lucide="rotate-ccw"></i>
                                 Réinitialiser
-
                             </button>
-
 
                             <button
                                 type="submit"
                                 class="btn-primary"
-                                id="analyze-button">
-
+                                id="analyze-button"
+                            >
                                 <i data-lucide="scan-search"></i>
                                 Analyser les mesures
-
                             </button>
 
                         </div>
@@ -495,7 +617,10 @@
 
                 <!-- PANNEAU DE DIAGNOSTIC -->
 
-                <article class="panel diagnostic-panel" id="diagnostic">
+                <article
+                    class="panel diagnostic-panel"
+                    id="diagnostic"
+                >
 
                     <div class="panel-header">
 
@@ -519,8 +644,10 @@
 
                     </div>
 
-
-                    <div class="diagnostic-content" id="diagnostic-content">
+                    <div
+                        class="diagnostic-content"
+                        id="diagnostic-content"
+                    >
 
                         <div class="empty-state">
 
@@ -548,7 +675,7 @@
                  6. APERCU DES MESURES
             ======================================= -->
 
-            <section class="panel measurements-panel">
+            <section class="panel measurements-panel" data-workspace="models">
 
                 <div class="panel-header">
 
@@ -573,8 +700,10 @@
 
                 </div>
 
-
-                <div class="measurements-placeholder" id="measurements-display">
+                <div
+                    class="measurements-placeholder"
+                    id="measurements-display"
+                >
 
                     <div class="chart-empty-state">
 
@@ -591,157 +720,1408 @@
 
             </section>
 
-<!-- ======================================
-     7. HISTORIQUE DES ANALYSES
-======================================= -->
 
-<section class="panel history-panel" id="historique">
+            <section class="panel" id="preparation" data-workspace="data" style="margin-bottom: 28px;">
+                <div class="panel-header">
+                    <div>
+                        <p class="section-eyebrow">QUALITÉ & PRÉTRAITEMENT</p>
+                        <h3>Préparation automatique des données</h3>
+                        <p>Importez un jeu CSV, XLSX ou JSON, configurez l'imputation et la normalisation, puis comparez les statistiques avant/après.</p>
+                    </div>
+                    <div class="panel-header-icon"><i data-lucide="sliders-horizontal"></i></div>
+                </div>
+                <div class="form-note">
+                    <i data-lucide="info"></i>
+                    <span>Le fichier source n'est jamais modifié. Les variables textuelles et structurées non compatibles sont conservées. L'aperçu préparé est limité aux 100 premières lignes.</span>
+                </div>
+                <div class="batch-upload-area">
+                    <h4>Jeu de données à préparer</h4>
+                    <input type="file" id="prep-file" accept=".csv,.xlsx,.json,.jsonl,.ndjson">
+                </div>
+                <div class="form-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:20px 0;">
+                    <label>Imputation numérique
+                        <select id="prep-numeric" class="form-control">
+                            <option value="auto">Automatique (médiane)</option>
+                            <option value="moyenne">Moyenne</option>
+                            <option value="mediane">Médiane</option>
+                            <option value="constante">Constante (0 par défaut)</option>
+                            <option value="interpolation">Interpolation</option>
+                        </select>
+                    </label>
+                    <label>Imputation catégorielle
+                        <select id="prep-category" class="form-control">
+                            <option value="mode">Mode</option>
+                            <option value="constante">Valeur constante</option>
+                        </select>
+                    </label>
+                    <label>Normalisation numérique
+                        <select id="prep-scaling" class="form-control">
+                            <option value="aucune">Aucune</option>
+                            <option value="standard">Standardisation (Z-score)</option>
+                            <option value="minmax">Min-Max</option>
+                            <option value="robuste">Robuste (médiane/IQR)</option>
+                        </select>
+                    </label>
+                    <label>Traitement temporel
+                        <select id="prep-temporal" class="form-control">
+                            <option value="interpolation">Interpolation</option>
+                            <option value="ffill">Propagation avant</option>
+                            <option value="bfill">Propagation arrière</option>
+                        </select>
+                    </label>
+                </div>
+                <button type="button" class="btn-primary" id="prep-run">
+                    <i data-lucide="wand-sparkles"></i> Préparer les données
+                </button>
+                <div id="prep-status" class="batch-status" role="status" aria-live="polite" hidden></div>
+                <div id="prep-output" style="margin-top:20px;" hidden>
+                    <h4>Profil des transformations</h4>
+                    <div id="prep-profile" style="overflow-x:auto;"></div>
+                    <h4 style="margin-top:20px;">Statistiques descriptives — avant / après</h4>
+                    <div id="prep-statistics" style="overflow-x:auto;"></div>
+                    <h4 style="margin-top:20px;">Aperçu du jeu préparé (100 lignes maximum)</h4>
+                    <pre id="prep-preview" style="max-height:360px;overflow:auto;white-space:pre-wrap;"></pre>
+                    <p id="prep-warning" class="form-note"></p>
+                </div>
+            </section>
 
+
+
+
+            <section class="panel" id="exploration" data-workspace="data" style="margin-bottom:28px;">
+                <div class="panel-header">
+                    <div>
+                        <p class="section-eyebrow">ANALYSE EXPLORATOIRE</p>
+                        <h3>Exploration automatique et visualisation</h3>
+                        <p>Analysez automatiquement les variables, distributions, corrélations et tendances temporelles d'un jeu de données.</p>
+                    </div>
+                    <div class="panel-header-icon"><i data-lucide="chart-no-axes-combined"></i></div>
+                </div>
+                <div class="form-note"><i data-lucide="info"></i><span>Les données sources ne sont pas modifiées. Les graphiques utilisent les colonnes détectées automatiquement. Les séries temporelles sont proposées lorsqu'une colonne date/temps est reconnue.</span></div>
+                <div class="batch-upload-area">
+                    <h4>Jeu de données à explorer</h4>
+                    <input type="file" id="eda-file" accept=".csv,.xlsx,.json,.jsonl,.ndjson">
+                </div>
+                <button type="button" class="btn-primary" id="eda-run" style="margin-top:16px;"><i data-lucide="scan-search"></i> Lancer l'analyse exploratoire</button>
+                <div id="eda-status" class="batch-status" role="status" aria-live="polite" hidden></div>
+                <div id="eda-output" style="margin-top:22px;" hidden>
+                    <div id="eda-summary" class="statistics-grid" style="margin-bottom:20px;"></div>
+                    <h4>Profil automatique des variables</h4><div id="eda-profile" style="overflow-x:auto;"></div>
+                    <div class="form-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0;">
+                        <label>Variable numérique à explorer<select id="eda-variable" class="form-control"></select></label>
+                        <label>Filtre des observations<select id="eda-filter" class="form-control"><option value="all">Toutes les observations</option></select></label>
+                        <label>Variable temporelle<select id="eda-date" class="form-control"></select></label>
+                    </div>
+                    <div class="form-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+                        <div><h4>Distribution de la variable</h4><canvas id="eda-distribution" height="220"></canvas></div>
+                        <div><h4>Évolution temporelle</h4><canvas id="eda-temporal" height="220"></canvas><p id="eda-temporal-note" class="form-note"></p></div>
+                    </div>
+                    <h4 style="margin-top:24px;">Matrice de corrélation</h4><div id="eda-correlation" style="overflow-x:auto;"></div>
+                    <h4 style="margin-top:24px;">Répartition des variables catégorielles</h4><div id="eda-categories" style="overflow-x:auto;"></div>
+                    <h4 style="margin-top:24px;">Aperçu des observations (1 000 maximum)</h4><div id="eda-preview" style="overflow-x:auto;"></div>
+                </div>
+            </section>
+
+            <section class="panel" id="modeles" data-workspace="models" style="margin-bottom: 28px;">
+                <div class="panel-header">
+                    <div>
+                        <p class="section-eyebrow">APPRENTISSAGE SUPERVISÉ</p>
+                        <h3>Entraînement et comparaison des modèles</h3>
+                        <p>Entraînez une régression logistique, un Random Forest ou les deux à partir d'un jeu de données étiqueté.</p>
+                    </div>
+                    <div class="panel-header-icon"><i data-lucide="brain-circuit"></i></div>
+                </div>
+                <div class="form-note">
+                    <i data-lucide="shield-check"></i>
+                    <span>Les données sont séparées avant le prétraitement. Imputation, encodage et standardisation sont ajustés uniquement sur l'ensemble d'entraînement. Les modèles sont enregistrés sous des versions distinctes ; les modèles historiques ne sont pas remplacés.</span>
+                </div>
+                <div class="batch-upload-area">
+                    <h4>Jeu de données étiqueté</h4>
+                    <input type="file" id="train-file" accept=".csv,.xlsx,.json,.jsonl,.ndjson">
+                </div>
+                <div class="form-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:20px 0;">
+                    <label>Colonne cible (étiquette)
+                        <input type="text" id="train-target" class="form-control" value="anomalie" placeholder="Ex. anomalie">
+                    </label>
+                    <label>Variables explicatives (facultatif)
+                        <input type="text" id="train-features" class="form-control" placeholder="Ex. temperature, pression, vibration">
+                        <small>Laisser vide pour utiliser toutes les colonnes compatibles, sauf la cible.</small>
+                    </label>
+                    <label>Part du jeu réservée au test
+                        <select id="train-test-size" class="form-control">
+                            <option value="0.2">20 %</option>
+                            <option value="0.25">25 %</option>
+                            <option value="0.3">30 %</option>
+                            <option value="0.1">10 %</option>
+                        </select>
+                    </label>
+                    <label>Itérations max. (régression logistique)
+                        <input type="number" id="train-max-iter" class="form-control" min="100" max="10000" step="100" value="1000">
+                    </label>
+                    <label>Nombre d'arbres (Random Forest)
+                        <input type="number" id="train-estimators" class="form-control" min="50" max="1000" step="50" value="200">
+                    </label>
+                    <label>Profondeur max. (0 = illimitée)
+                        <input type="number" id="train-max-depth" class="form-control" min="0" max="100" value="0">
+                    </label>
+                </div>
+                <div style="display:flex;gap:20px;flex-wrap:wrap;margin:12px 0 20px;">
+                    <label><input type="checkbox" name="train-algorithm" value="logistique" checked> Régression logistique</label>
+                    <label><input type="checkbox" name="train-algorithm" value="random_forest" checked> Random Forest</label>
+                </div>
+                <button type="button" class="btn-primary" id="train-run">
+                    <i data-lucide="play"></i> Entraîner les modèles
+                </button>
+                <div id="train-status" class="batch-status" role="status" aria-live="polite" hidden></div>
+                <div id="train-output" style="margin-top:20px;" hidden>
+                    <h4>Résultats de l'évaluation sur le jeu de test</h4>
+                    <div id="train-results" style="overflow-x:auto;"></div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap;">
+                    <h4>Versions des modèles enregistrées</h4>
+                    <button type="button" class="btn-secondary" id="models-refresh">Actualiser</button>
+                </div>
+                <div id="models-registry" style="overflow-x:auto;"></div>
+                <div style="margin-top:28px;">
+                    <h4>Prédire avec une version enregistrée</h4>
+                    <p class="form-note">Sélectionnez une version supervisée et un nouveau fichier contenant toutes ses variables d'entraînement.</p>
+                    <label>Identifiant exact de la version<input type="text" id="predict-version" class="form-control" placeholder="Ex. random_forest-20261205-..."></label>
+                    <input type="file" id="predict-file" accept=".csv,.xlsx,.json,.jsonl,.ndjson" style="margin:12px 0;">
+                    <button type="button" class="btn-secondary" id="predict-run">Prédire</button>
+                    <div id="predict-status" class="batch-status" role="status" aria-live="polite" hidden></div>
+                    <div id="predict-output" style="margin-top:18px;" hidden></div>
+                </div>
+            </section>
+
+            
+<section class="panel" id="non-supervise" data-workspace="models" style="margin-bottom:28px;">
     <div class="panel-header">
-
         <div>
-            <p class="section-eyebrow">TRAÇABILITÉ DES ANALYSES</p>
-
-            <h3>Historique des analyses</h3>
-
-            <p>
-                Consultez les analyses enregistrées dans la base de données.
-            </p>
+            <p class="section-eyebrow">APPRENTISSAGE NON SUPERVISÉ</p>
+            <h3>Détection d'anomalies — Isolation Forest</h3>
+            <p>Repérez les observations atypiques sans fournir de colonne cible.</p>
         </div>
+        <div class="panel-header-icon"><i data-lucide="scan-search"></i></div>
+    </div>
 
-        <div class="panel-header-icon">
-            <i data-lucide="history"></i>
+    <div class="form-note">
+        <i data-lucide="info"></i>
+        <span>
+            Seules les variables numériques et booléennes sont compatibles.
+            Le score de décision n'est pas une probabilité : un score plus faible
+            indique une observation plus atypique.
+        </span>
+    </div>
+
+    <div class="batch-upload-area">
+        <h4>Jeu de données non étiqueté</h4>
+        <input type="file" id="iforest-file" accept=".csv,.xlsx,.json,.jsonl,.ndjson">
+        <small>Formats acceptés : CSV, Excel, JSON et JSONL. Taille maximale configurable (1 Go par défaut).</small>
+    </div>
+
+    <div style="margin:20px 0;">
+        <h4 style="margin-bottom:12px;">Sélection des variables</h4>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+            <label style="display:flex;align-items:center;gap:9px;">
+                <input type="radio" name="iforest-mode" value="auto" checked>
+                <span>
+                    <strong>Mode automatique</strong>
+                    <small style="display:block;">Utiliser toutes les variables compatibles détectées.</small>
+                </span>
+            </label>
+
+            <label style="display:flex;align-items:center;gap:9px;">
+                <input type="radio" name="iforest-mode" value="manual">
+                <span>
+                    <strong>Mode manuel</strong>
+                    <small style="display:block;">Choisir les variables à utiliser dans le modèle.</small>
+                </span>
+            </label>
         </div>
-
     </div>
 
-    <!-- STATISTIQUES -->
-
-    <div class="history-statistics">
-
-        <article class="history-stat-card">
-            <span>Total des analyses</span>
-            <strong id="history-total">0</strong>
-        </article>
-
-        <article class="history-stat-card">
-            <span>Fonctionnements normaux</span>
-            <strong id="history-normal">0</strong>
-        </article>
-
-        <article class="history-stat-card">
-            <span>Anomalies détectées</span>
-            <strong id="history-anomalies">0</strong>
-        </article>
-
-    </div>
-
-    <!-- RECHERCHE ET FILTRAGE -->
-
-    <div class="history-toolbar">
-
-        <div class="history-search">
-
-            <i data-lucide="search"></i>
-
-            <input
-                type="search"
-                id="history-search"
-                placeholder="Rechercher par identifiant..."
-                aria-label="Rechercher une analyse"
-            >
-
-        </div>
-
-        <select id="history-filter" aria-label="Filtrer les analyses">
-
-            <option value="all">Tous les résultats</option>
-            <option value="normal">Fonctionnement normal</option>
-            <option value="anomaly">Anomalies uniquement</option>
-
-        </select>
-
-        <button
-            type="button"
-            class="btn-secondary"
-            id="history-refresh">
-
-            <i data-lucide="refresh-cw"></i>
-            Actualiser
-
-        </button>
-
-    </div>
-
-    <!-- TABLEAU -->
-
-    <div class="history-table-container">
-
-        <table class="history-table">
-
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Date</th>
-                    <th>Température</th>
-                    <th>Pression</th>
-                    <th>Vibration</th>
-                    <th>Humidité</th>
-                    <th>Diagnostic</th>
-                    <th>Probabilité</th>
-                    <th>Détails</th>
-                </tr>
-            </thead>
-
-            <tbody id="history-table-body">
-
-                <tr>
-                    <td colspan="9">
-                        Chargement de l'historique...
-                    </td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-    <!-- DETAILS D'UNE ANALYSE -->
-
-    <div
-        class="history-detail-container"
-        id="history-detail"
-        hidden
-    >
-
-        <div class="panel-header">
-            <div>
-                <p class="section-eyebrow">CONSULTATION INDIVIDUELLE</p>
-                <h3>Détails de l'analyse</h3>
+    <div id="iforest-feature-panel" hidden style="margin:16px 0;padding:16px;border:1px solid #dce3ec;border-radius:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            <strong>Variables disponibles</strong>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-secondary" id="iforest-select-all">Tout sélectionner</button>
+                <button type="button" class="btn-secondary" id="iforest-deselect-all">Tout désélectionner</button>
             </div>
-
-            <button
-                type="button"
-                class="btn-secondary"
-                id="history-detail-close">
-
-                Fermer
-
-            </button>
         </div>
 
-        <div id="history-detail-content"></div>
+        <div id="iforest-feature-summary" class="form-note">
+            Sélectionnez un fichier pour détecter les variables disponibles.
+        </div>
 
+        <div id="iforest-feature-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px;"></div>
     </div>
 
+    <div class="form-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:20px 0;">
+        <label>
+            Contamination estimée
+            <input type="number" id="iforest-contamination" class="form-control" min="0.001" max="0.5" step="0.01" value="0.05">
+            <small>Proportion estimée d'anomalies.</small>
+        </label>
+
+        <label>
+            Nombre d'arbres
+            <input type="number" id="iforest-estimators" class="form-control" min="50" max="1000" step="50" value="200">
+            <small>Valeur comprise entre 50 et 1000.</small>
+        </label>
+        <label>
+            Graine aléatoire
+            <input type="number" id="iforest-random-state" class="form-control" min="0" max="2147483647" value="42">
+            <small>Assure une expérience reproductible.</small>
+        </label>
+        <label>
+            Taille d'échantillon
+            <input type="number" id="iforest-sample-size" class="form-control" min="100" max="1000000" step="1000" value="100000">
+            <small>Limite utilisée pour l'entraînement des grands fichiers.</small>
+        </label>
+    </div>
+
+    <button type="button" class="btn-primary" id="iforest-run" disabled>
+        <i data-lucide="play"></i> Détecter les anomalies
+    </button>
+
+    <div id="iforest-status" class="batch-status" role="status" aria-live="polite" hidden></div>
+    <div id="iforest-output" style="margin-top:20px;overflow-x:auto;" hidden></div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap;">
+        <h4>Versions non supervisées</h4>
+        <button type="button" class="btn-secondary" id="iforest-refresh">Actualiser</button>
+    </div>
+
+    <div id="iforest-registry" style="overflow-x:auto;"></div>
+
+    <div style="margin-top:24px;">
+        <h4>Appliquer une version enregistrée</h4>
+        <p class="form-note">
+            Le nouveau fichier doit contenir les mêmes variables numériques
+            utilisées à l'entraînement. Cette opération ne réentraîne pas le modèle.
+        </p>
+        <label>
+            Identifiant de la version
+            <input type="text" id="iforest-version" class="form-control"
+                   placeholder="Ex. isolation_forest-20261208-...">
+        </label>
+        <input type="file" id="iforest-predict-file"
+               accept=".csv,.xlsx,.json,.jsonl,.ndjson" style="margin:12px 0;">
+        <button type="button" class="btn-secondary" id="iforest-predict-run">
+            Appliquer au nouveau fichier
+        </button>
+        <div id="iforest-predict-status" class="batch-status"
+             role="status" aria-live="polite" hidden></div>
+        <div id="iforest-predict-output" style="margin-top:18px;overflow-x:auto;" hidden></div>
+    </div>
 </section>
 
 
             <!-- ======================================
-                8. PIED DE PAGE
+                 7. ANALYSE PAR LOTS
             ======================================= -->
 
+            <section
+                class="panel batch-panel"
+                id="analyse-lots"
+                data-workspace="models"
+            >
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <p class="section-eyebrow">
+                            ANALYSE MULTIDONNÉES
+                        </p>
+
+                        <h3>Analyse instrumentale par lots</h3>
+
+                        <p>
+                            Importez un fichier de mesures pour analyser
+                            automatiquement plusieurs observations.
+                        </p>
+
+                    </div>
+
+                    <div class="panel-header-icon">
+                        <i data-lucide="files"></i>
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMATIONS SUR LES FORMATS -->
+
+                <div class="form-note">
+
+                    <i data-lucide="info"></i>
+
+                    <span>
+                        Formats acceptés : CSV et Excel (.xlsx).
+                        Taille maximale configurable (1 Go par défaut).
+                        Les colonnes requises sont :
+                        temperature, pression, vibration et humidite.
+                    </span>
+
+                </div>
+
+
+                <!-- SELECTION DU FICHIER -->
+
+                <div class="batch-upload-area">
+
+                    <div class="batch-upload-icon">
+                        <i data-lucide="cloud-upload"></i>
+                    </div>
+
+                    <h4>Importer un fichier de mesures</h4>
+
+                    <p>
+                        Sélectionnez un fichier CSV ou Excel
+                        contenant les données de vos capteurs.
+                    </p>
+
+                    <div class="batch-file-selector">
+
+                        <label for="batch-file-input">
+                            <i data-lucide="folder-open"></i>
+                            Choisir un fichier
+                        </label>
+
+                        <input
+                            type="file"
+                            id="batch-file-input"
+                            accept=".csv,.xlsx"
+                        >
+
+                    </div>
+
+                    <div
+                        class="batch-file-info"
+                        id="batch-file-info"
+                        aria-live="polite"
+                    >
+                        Aucun fichier sélectionné.
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+
+                <div class="batch-actions">
+
+                    <button
+                        type="button"
+                        class="btn-secondary"
+                        id="batch-reset-button"
+                    >
+                        <i data-lucide="rotate-ccw"></i>
+                        Réinitialiser
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        id="batch-analyze-button"
+                        disabled
+                    >
+                        <i data-lucide="scan-search"></i>
+                        Lancer l'analyse du fichier
+                    </button>
+
+                </div>
+
+
+                <!-- ETAT DE L'ANALYSE -->
+
+                <div
+                    class="batch-status"
+                    id="batch-status"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+
+                <!-- RESULTATS DE L'ANALYSE -->
+
+                <div
+                    class="batch-results"
+                    id="batch-results"
+                    hidden
+                >
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <p class="section-eyebrow">
+                                RAPPORT DE CLASSIFICATION
+                            </p>
+
+                            <h3>Résultats de l'analyse par lots</h3>
+
+                            <p>
+                                Synthèse des observations traitées
+                                par le modèle Random Forest.
+                            </p>
+
+                        </div>
+
+                        <div class="panel-header-actions">
+                            <button type="button" class="btn-secondary"
+                                    id="batch-results-toggle"
+                                    aria-expanded="true"
+                                    aria-controls="batch-results-collapsible-content">
+                                <i data-lucide="chevron-up"></i>
+                                Réduire
+                            </button>
+                            <div class="panel-header-icon">
+                                <i data-lucide="chart-column"></i>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div id="batch-results-collapsible-content">
+
+                    <!-- STATISTIQUES DU LOT -->
+
+                    <div
+                        class="batch-statistics"
+                        id="batch-statistics"
+                    >
+
+                        <article class="history-stat-card">
+                            <span>Total des observations</span>
+                            <strong id="batch-total">0</strong>
+                        </article>
+
+                        <article class="history-stat-card">
+                            <span>Observations valides</span>
+                            <strong id="batch-valid">0</strong>
+                        </article>
+
+                        <article class="history-stat-card">
+                            <span>Observations rejetées</span>
+                            <strong id="batch-rejected">0</strong>
+                        </article>
+
+                        <article class="history-stat-card">
+                            <span>Fonctionnements normaux</span>
+                            <strong id="batch-normal">0</strong>
+                        </article>
+
+                        <article class="history-stat-card">
+                            <span>Anomalies détectées</span>
+                            <strong id="batch-anomalies">0</strong>
+                        </article>
+
+                        <article class="history-stat-card">
+                            <span>Taux d'anomalies</span>
+                            <strong id="batch-anomaly-rate">0 %</strong>
+                        </article>
+
+                    </div>
+
+
+                    <!-- QUALITE DES DONNEES -->
+
+                    <div class="batch-quality" id="batch-quality">
+
+                        <h4>
+                            <i data-lucide="clipboard-check"></i>
+                            Rapport de qualité des données
+                        </h4>
+
+                        <div
+                            id="batch-quality-details"
+                            aria-live="polite"
+                        ></div>
+
+                    </div>
+
+
+
+                    <!-- ==========================================
+                        VISUALISATIONS ANALYTIQUES DU LOT
+                    =========================================== -->
+
+                    <div class="batch-visualizations">
+
+                        <div class="batch-visualizations-header">
+                            <h4>
+                                <i data-lucide="chart-no-axes-combined"></i>
+                                Visualisation analytique des résultats
+                            </h4>
+
+                            <p>
+                                Exploration graphique des observations
+                                et des anomalies détectées.
+                            </p>
+                        </div>
+
+                        <div class="batch-charts-grid">
+
+                            <!-- GRAPHIQUE 1 : REPARTITION -->
+
+                            <article class="batch-chart-card">
+
+                                <h5>Répartition des diagnostics</h5>
+
+                                <p>
+                                    Fonctionnements normaux et anomalies.
+                                </p>
+
+                                <div class="batch-chart-container">
+                                    <canvas id="batch-diagnosis-chart"></canvas>
+                                </div>
+
+                            </article>
+
+
+                            <!-- GRAPHIQUE 2 : PARAMETRES -->
+
+                            <article class="batch-chart-card">
+
+                                <h5>Comparaison des paramètres</h5>
+
+                                <p>
+                                    Évolution des quatre variables instrumentales.
+                                </p>
+
+                                <div class="batch-chart-container">
+                                    <canvas id="batch-parameters-chart"></canvas>
+                                </div>
+
+                            </article>
+
+
+                            <!-- GRAPHIQUE 3 : ANOMALIES -->
+
+                            <article class="batch-chart-card batch-chart-wide">
+
+                                <h5>Distribution des anomalies</h5>
+
+                                <p>
+                                    Identification des observations normales
+                                    et anormales selon leur numéro de ligne.
+                                </p>
+
+                                <div class="batch-chart-container">
+                                    <canvas id="batch-anomalies-chart"></canvas>
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </div>
+
+            
+                    <!-- TABLEAU DES RESULTATS -->
+
+                    <div class="batch-results-table-section">
+
+                        <div class="batch-results-table-header">
+
+                            <h4>
+                                Détail des observations analysées
+                            </h4>
+
+                            <div class="batch-export-actions">
+
+                                <button
+                                    type="button"
+                                    class="btn-secondary"
+                                    id="batch-export-csv"
+                                >
+                                    <i data-lucide="file-spreadsheet"></i>
+                                    Exporter en CSV
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="btn-secondary"
+                                    id="batch-export-excel"
+                                >
+                                    <i data-lucide="file-spreadsheet"></i>
+                                    Exporter en Excel
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="history-table-container">
+
+                            <table class="history-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Ligne</th>
+                                        <th>Température</th>
+                                        <th>Pression</th>
+                                        <th>Vibration</th>
+                                        <th>Humidité</th>
+                                        <th>Diagnostic</th>
+                                        <th>Probabilité</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="batch-results-table-body">
+
+                                    <tr>
+                                        <td colspan="7">
+                                            Aucun résultat disponible.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ======================================
+                 8. HISTORIQUE DES ANALYSES INDIVIDUELLES
+            ======================================= -->
+
+            <section
+                class="panel history-panel"
+                id="historique"
+                data-workspace="history"
+            >
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <p class="section-eyebrow">
+                            TRAÇABILITÉ DES ANALYSES
+                        </p>
+
+                        <h3>Historique des analyses individuelles</h3>
+
+                        <p>
+                            Consultez les analyses enregistrées
+                            dans la base de données.
+                        </p>
+
+                    </div>
+
+                    <div class="panel-header-actions">
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="history-toggle"
+                            aria-expanded="true"
+                        >
+                            <i data-lucide="chevron-up"></i>
+                            Réduire
+                        </button>
+
+                        <div class="panel-header-icon">
+                            <i data-lucide="history"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div id="history-collapsible-content">
+
+                <!-- STATISTIQUES -->
+
+                <div class="history-statistics">
+
+                    <article class="history-stat-card">
+                        <span>Total des analyses</span>
+                        <strong id="history-total">0</strong>
+                    </article>
+
+                    <article class="history-stat-card">
+                        <span>Fonctionnements normaux</span>
+                        <strong id="history-normal">0</strong>
+                    </article>
+
+                    <article class="history-stat-card">
+                        <span>Anomalies détectées</span>
+                        <strong id="history-anomalies">0</strong>
+                    </article>
+
+                </div>
+
+
+                <!-- RECHERCHE ET FILTRAGE -->
+
+                <div class="history-toolbar">
+
+                    <div class="history-search">
+
+                        <i data-lucide="search"></i>
+
+                        <input
+                            type="search"
+                            id="history-search"
+                            placeholder="Rechercher par identifiant..."
+                            aria-label="Rechercher une analyse"
+                        >
+
+                    </div>
+
+                    <select
+                        id="history-filter"
+                        aria-label="Filtrer les analyses"
+                    >
+                        <option value="all">Tous les résultats</option>
+                        <option value="normal">Fonctionnement normal</option>
+                        <option value="anomaly">Anomalies uniquement</option>
+                    </select>
+
+                    <button
+                        type="button"
+                        class="btn-secondary"
+                        id="history-refresh"
+                    >
+                        <i data-lucide="refresh-cw"></i>
+                        Actualiser
+                    </button>
+
+                </div>
+
+
+                <!-- TABLEAU -->
+
+                <div class="history-table-container">
+
+                    <table class="history-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Date</th>
+                                <th>Température</th>
+                                <th>Pression</th>
+                                <th>Vibration</th>
+                                <th>Humidité</th>
+                                <th>Diagnostic</th>
+                                <th>Probabilité</th>
+                                <th>Détails</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="history-table-body">
+
+                            <tr>
+                                <td colspan="9">
+                                    Chargement de l'historique...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                                <!-- PAGINATION DE L'HISTORIQUE -->
+
+                <div class="history-pagination">
+
+                    <div class="history-pagination-info">
+                        <span id="history-pagination-info">
+                            Affichage de 0 à 0 sur 0 analyses
+                        </span>
+                    </div>
+
+                    <div class="history-pagination-controls">
+
+                        <label for="history-page-size">
+                            Analyses par page :
+                        </label>
+
+                        <select id="history-page-size">
+                            <option value="10" selected>10</option>
+                            <option value="20">20</option>
+                        </select>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="history-prev-page"
+                            disabled
+                        >
+                            Précédent
+                        </button>
+
+                        <span id="history-page-number">
+                            Page 1 / 1
+                        </span>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="history-next-page"
+                            disabled
+                        >
+                            Suivant
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DETAILS D'UNE ANALYSE -->
+
+                <div
+                    class="history-detail-container"
+                    id="history-detail"
+                    hidden
+                >
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="section-eyebrow">
+                                CONSULTATION INDIVIDUELLE
+                            </p>
+
+                            <h3>Détails de l'analyse</h3>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="history-detail-close"
+                        >
+                            Fermer
+                        </button>
+
+                    </div>
+
+                    <div id="history-detail-content"></div>
+
+                </div>
+            </div>
+            </section>
+
+
+            <!-- ======================================
+                 9. HISTORIQUE DES ANALYSES PAR LOTS
+            ======================================= -->
+
+            <section
+                class="panel batch-history-panel"
+                id="historique-lots"
+                data-workspace="history"
+            >
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <p class="section-eyebrow">
+                            TRAÇABILITÉ DES IMPORTATIONS
+                        </p>
+
+                        <h3>Historique des analyses par lots</h3>
+
+                        <p>
+                            Retrouvez les fichiers importés et les
+                            résultats de leurs analyses précédentes.
+                        </p>
+
+                    </div>
+
+                        <div class="panel-header-actions">
+
+                            <button
+                                type="button"
+                                class="btn-secondary"
+                                id="batch-history-toggle"
+                                aria-expanded="true"
+                            >
+                                <i data-lucide="chevron-up"></i>
+                                Réduire
+                            </button>
+
+                            <div class="panel-header-icon">
+                                <i data-lucide="folder-clock"></i>
+                            </div>
+
+                        </div>
+
+                </div>
+                <div id="batch-history-collapsible-content">
+
+                <!-- ACTION D'ACTUALISATION -->
+
+                <div class="history-toolbar">
+
+                    <p id="batch-history-count">
+                        Chargement des analyses par lots...
+                    </p>
+
+                    <button
+                        type="button"
+                        class="btn-secondary"
+                        id="batch-history-refresh"
+                    >
+                        <i data-lucide="refresh-cw"></i>
+                        Actualiser
+                    </button>
+
+                </div>
+
+
+                <!-- TABLEAU DES LOTS -->
+
+                <div class="history-table-container">
+
+                    <table class="history-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID du lot</th>
+                                <th>Fichier</th>
+                                <th>Format</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Valides</th>
+                                <th>Rejetées</th>
+                                <th>Anomalies</th>
+                                <th>Détails</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="batch-history-table-body">
+
+                            <tr>
+                                <td colspan="9">
+                                    Chargement de l'historique des lots...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- DETAILS D'UN LOT -->
+
+                <div
+                    class="batch-detail-container"
+                    id="batch-detail-container"
+                    hidden
+                >
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <p class="section-eyebrow">
+                                CONSULTATION D'UN LOT
+                            </p>
+
+                            <h3>Détails de l'analyse par lots</h3>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="batch-detail-close"
+                        >
+                            Fermer
+                        </button>
+
+                    </div>
+
+                    <div id="batch-detail-content"></div>
+
+                </div>
+
+
+                <!-- PAGINATION DE L'HISTORIQUE DES LOTS -->
+
+                <div class="history-pagination">
+
+                    <div class="history-pagination-info">
+                        <span id="batch-history-pagination-info">
+                            Affichage de 0 à 0 sur 0 lots
+                        </span>
+                    </div>
+
+                    <div class="history-pagination-controls">
+
+                        <label for="batch-history-page-size">
+                            Lots par page :
+                        </label>
+
+                        <select id="batch-history-page-size">
+                            <option value="10" selected>10</option>
+                            <option value="20">20</option>
+                        </select>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="batch-history-prev-page"
+                            disabled
+                        >
+                            Précédent
+                        </button>
+
+                        <span id="batch-history-page-number">
+                            Page 1 / 1
+                        </span>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="batch-history-next-page"
+                            disabled
+                        >
+                            Suivant
+                        </button>
+
+                    </div>
+
+                </div>
+
+              </div>
+
+
+            </section>
+
+
+            <!-- ======================================
+                 10. HISTORIQUE DES EXECUTIONS CENTRALES
+            ======================================= -->
+
+            <section
+                class="panel batch-history-panel"
+                id="historique-executions"
+                data-workspace="history"
+            >
+
+                <div class="panel-header">
+                    <div>
+                        <p class="section-eyebrow">
+                            REFERENTIEL CENTRAL
+                        </p>
+                        <h3>Historique des exécutions</h3>
+                        <p>
+                            Consultez les traitements enregistrés dans le référentiel
+                            et téléchargez leurs rapports PDF.
+                        </p>
+                    </div>
+
+                    <div class="panel-header-actions">
+                        <button type="button" class="btn-secondary"
+                                id="execution-history-toggle"
+                                aria-expanded="true"
+                                aria-controls="execution-history-collapsible-content">
+                            <i data-lucide="chevron-up"></i>
+                            Réduire
+                        </button>
+                        <div class="panel-header-icon">
+                            <i data-lucide="database"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="execution-history-collapsible-content">
+                <div class="history-toolbar">
+                    <p id="execution-history-count">
+                        Chargement des exécutions...
+                    </p>
+
+                    <button
+                        type="button"
+                        class="btn-secondary"
+                        id="execution-history-refresh"
+                    >
+                        <i data-lucide="refresh-cw"></i>
+                        Actualiser
+                    </button>
+                </div>
+
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Type d'analyse</th>
+                                <th>Fichier source</th>
+                                <th>Début</th>
+                                <th>Fin</th>
+                                <th>Statut</th>
+                                <th>Observations</th>
+                                <th>Rapport PDF</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="execution-history-table-body">
+                            <tr>
+                                <td colspan="8">
+                                    Chargement des exécutions...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="history-pagination">
+                    <div class="history-pagination-info">
+                        <span id="execution-history-pagination-info">
+                            Affichage de 0 à 0 sur 0 exécutions
+                        </span>
+                    </div>
+
+                    <div class="history-pagination-controls">
+                        <label for="execution-history-page-size">
+                            Exécutions par page :
+                        </label>
+
+                        <select id="execution-history-page-size">
+                            <option value="10" selected>10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                        </select>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="execution-history-prev-page"
+                            disabled
+                        >
+                            Précédent
+                        </button>
+
+                        <span id="execution-history-page-number">
+                            Page 1 / 1
+                        </span>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="execution-history-next-page"
+                            disabled
+                        >
+                            Suivant
+                        </button>
+                    </div>
+                </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ======================================
+                 11. PIED DE PAGE
+            ======================================= -->
+
+            <!-- GESTION ADMINISTRATIVE DES UTILISATEURS -->
+
+            <section
+                class="panel"
+                id="gestion-utilisateurs"
+                data-workspace="admin"
+                hidden
+                style="margin-bottom: 28px;"
+            >
+                <div class="panel-header">
+                    <div>
+                        <p class="section-eyebrow">ADMINISTRATION</p>
+                        <h3>Gestion des utilisateurs</h3>
+                        <p>Créez, modifiez, activez, désactivez ou supprimez les comptes de la plateforme.</p>
+                    </div>
+                    <div class="panel-header-icon">
+                        <i data-lucide="users"></i>
+                    </div>
+                </div>
+
+                <div id="admin-user-feedback" class="form-note" hidden></div>
+
+                <div class="panel" style="margin-bottom: 24px;">
+                    <div class="panel-header">
+                        <div>
+                            <h3 id="admin-user-form-title">Créer un utilisateur</h3>
+                            <p>Le mot de passe doit contenir au moins 12 caractères.</p>
+                        </div>
+                    </div>
+
+                    <form id="admin-user-create-form">
+                        <div class="form-group">
+                            <label for="admin-user-identifier">Identifiant</label>
+                            <input
+                                class="form-control"
+                                type="text"
+                                id="admin-user-identifier"
+                                minlength="3"
+                                maxlength="50"
+                                autocomplete="off"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="admin-user-password">Mot de passe</label>
+                            <input
+                                class="form-control"
+                                type="password"
+                                id="admin-user-password"
+                                minlength="12"
+                                maxlength="256"
+                                autocomplete="new-password"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="admin-user-role">Rôle</label>
+                            <select class="form-control" id="admin-user-role">
+                                <option value="operateur">Opérateur</option>
+                                <option value="admin">Administrateur</option>
+                            </select>
+                        </div>
+
+                        <div class="panel-header-actions">
+                            <button type="submit" class="btn-primary" id="admin-user-create-submit">
+                                <i data-lucide="user-plus"></i>
+                                Créer le compte
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel" id="admin-user-edit-panel" hidden style="margin-bottom: 24px;">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Modifier un utilisateur</h3>
+                            <p id="admin-user-edit-description">Modification du compte sélectionné.</p>
+                        </div>
+                    </div>
+
+                    <form id="admin-user-edit-form">
+                        <input type="hidden" id="admin-user-edit-id">
+
+                        <div class="form-group">
+                            <label for="admin-user-edit-identifier">Identifiant</label>
+                            <input
+                                class="form-control"
+                                type="text"
+                                id="admin-user-edit-identifier"
+                                minlength="3"
+                                maxlength="50"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="admin-user-edit-role">Rôle</label>
+                            <select class="form-control" id="admin-user-edit-role">
+                                <option value="operateur">Opérateur</option>
+                                <option value="admin">Administrateur</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="admin-user-edit-password">Nouveau mot de passe (facultatif)</label>
+                            <input
+                                class="form-control"
+                                type="password"
+                                id="admin-user-edit-password"
+                                minlength="12"
+                                maxlength="256"
+                                autocomplete="new-password"
+                                placeholder="Laisser vide pour conserver le mot de passe actuel"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="admin-user-edit-status">État du compte</label>
+                            <select class="form-control" id="admin-user-edit-status">
+                                <option value="true">Actif</option>
+                                <option value="false">Désactivé</option>
+                            </select>
+                        </div>
+
+                        <div class="panel-header-actions">
+                            <button type="submit" class="btn-primary" id="admin-user-edit-submit">
+                                <i data-lucide="save"></i>
+                                Enregistrer les modifications
+                            </button>
+                            <button type="button" class="btn-secondary" id="admin-user-edit-cancel">
+                                Annuler
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Comptes enregistrés</h3>
+                        <p id="admin-user-count">Chargement des utilisateurs...</p>
+                    </div>
+                    <div class="panel-header-actions">
+                        <button type="button" class="btn-secondary"
+                                id="admin-users-toggle"
+                                aria-expanded="true"
+                                aria-controls="admin-users-collapsible-content">
+                            <i data-lucide="chevron-up"></i>
+                            Réduire
+                        </button>
+                        <button type="button" class="btn-secondary" id="admin-user-refresh">
+                            <i data-lucide="refresh-cw"></i>
+                            Actualiser
+                        </button>
+                    </div>
+                </div>
+
+                <div id="admin-users-collapsible-content">
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Identifiant</th>
+                                <th>Rôle</th>
+                                <th>État</th>
+                                <th>Création</th>
+                                <th>Dernière connexion</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-user-table-body">
+                            <tr>
+                                <td colspan="7">Chargement des utilisateurs...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                </div>
+            </section>
 
             <footer class="main-footer">
 
@@ -756,19 +2136,29 @@
 
             </footer>
 
-
         </main>
 
     </div>
 
 
-    <!-- BIBLIOTHEQUE D'ICONES -->
+    
+<!-- BIBLIOTHEQUE D'ICONES -->
 
-    <script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- JAVASCRIPT DE L'APPLICATION -->
+<!-- BIBLIOTHEQUE DE VISUALISATION -->
 
-    <script src="js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- JAVASCRIPT DE L'APPLICATION -->
+
+<!-- BIBLIOTHEQUE EXCEL : SHEETJS -->
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+<!-- JAVASCRIPT DE L'APPLICATION -->
+
+<script src="js/app.js?v=20261208-1915"></script>
 
     <script>
         if (window.lucide) {

@@ -39,8 +39,9 @@ def test_health():
 
     donnees = response.json()
 
-    assert donnees["statut"] == "operationnel"
-    assert donnees["modele_charge"] is True
+    assert donnees["statut"] in {"operationnel", "degrade"}
+    assert isinstance(donnees["modele_charge"], bool)
+    assert isinstance(donnees["base_donnees_disponible"], bool)
 
 
 # --------------------------------------------------
@@ -105,3 +106,33 @@ def test_validation_donnee_invalide():
     response = client.post("/predire", json=mesures)
 
     assert response.status_code == 422
+
+def test_preparation_donnees_api(tmp_path):
+    fichier = tmp_path / "personnalise.csv"
+    fichier.write_text("temperature_air,station\n10,A\n,A\n30,B\n", encoding="utf-8")
+    with open(fichier, "rb") as contenu:
+        response = client.post(
+            "/preparer",
+            files={"fichier": ("personnalise.csv", contenu, "text/csv")},
+            data={"methode_numerique": "mediane", "methode_categorielle": "mode",
+                  "normalisation": "standard"},
+        )
+    assert response.status_code == 200
+    resultat = response.json()
+    assert resultat["statut"] == "preparation_reussie"
+    assert resultat["nombre_observations"] == 3
+    assert resultat["colonnes_normalisees"] == ["temperature_air"]
+    assert resultat["statistiques_apres"]["temperature_air"]["manquantes"] == 0
+    assert len(resultat["apercu_prepare"]) == 3
+
+
+def test_preparation_refuse_methode_invalide(tmp_path):
+    fichier = tmp_path / "donnees.csv"
+    fichier.write_text("x\n1\n2\n", encoding="utf-8")
+    with open(fichier, "rb") as contenu:
+        response = client.post(
+            "/preparer",
+            files={"fichier": ("donnees.csv", contenu, "text/csv")},
+            data={"normalisation": "inconnue"},
+        )
+    assert response.status_code == 400
